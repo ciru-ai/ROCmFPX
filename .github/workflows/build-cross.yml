@@ -11,9 +11,12 @@ on:
       'ggml/src/spacemit/*',
       'ggml/src/arch/loongarch/*'
     ]
-  # run once every week
-  schedule:
-    - cron: '0 0 * * 0'
+  # fork 上停用定时：原因同 build-msys.yml，每周调度都红在「Provisioning UI assets」——
+  # 钉的 bucket 版本 b1 取不到（回退 latest），而 latest 的 dist 里没有
+  # tools/ui/embed.cpp 要求的 bundle[hash].js / bundle[hash].css / workbox[hash].js，
+  # scripts/ui-assets.cmake:291 直接 FATAL。需要时手动 Run workflow 即可。
+  # schedule:
+  #   - cron: '0 0 * * 0'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref && github.ref || github.run_id }}
