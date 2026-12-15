@@ -4,9 +4,13 @@ on:
   # only manual triggers due to low-importance of the workflows
   # TODO: for regular runs, provision dedicated self-hosted runners
   workflow_dispatch:
-  # run once every week
-  schedule:
-    - cron: '0 0 * * 0'
+  # fork 上停用定时：每周调度都在「Provisioning UI assets」一步失败——
+  # scripts/ui-assets.cmake 钉的 bucket 版本 b1 已取不到（回退到 latest），
+  # 而 latest 的 dist 目录里没有 tools/ui/embed.cpp 要求的 bundle[hash].js /
+  # bundle[hash].css / workbox[hash].js 三个根级文件，llama-ui-embed 直接 FATAL。
+  # 需要时手动 Run workflow 即可。上游 ciru-ai/ROCmFPX 的 cron 不受影响。
+  # schedule:
+  #   - cron: '0 0 * * 0'
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref && github.ref || github.run_id }}
